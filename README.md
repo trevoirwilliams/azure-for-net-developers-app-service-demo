@@ -13,9 +13,9 @@ cd azure-for-net-developers-app-service-demo
 
 ## Run locally
 
-Use a stable .NET 10 SDK in the 10.0.4xx feature band. The supplied global.json selects 10.0.400 or a later patch in that band.
+Use a stable .NET 11 SDK in the 11.0.1xx feature band. The supplied global.json selects 11.0.100 or a later patch in that band.
 
-In Visual Studio 2026, open ProductCatalog.Api.csproj and run the ProductCatalog.Api profile. In VS Code or another terminal, run these commands from the repository root.
+In Visual Studio 2026 version 18.12 or later, open ProductCatalog.Api.csproj and run the ProductCatalog.Api profile. In VS Code or another terminal, run these commands from the repository root.
 
 ```text
 dotnet --version
@@ -45,7 +45,7 @@ The root URL has no endpoint. Use the routes listed above.
 | Catalog:StoreName | Catalog__StoreName | Azure Demo Store | Change the visible store name without a code change |
 | Catalog:Mode | Catalog__Mode | standard | Exercise configuration and a reversible fault |
 
-Both standard and maintenance are accepted mode labels and return the product list with HTTP 200. In this teaching sample, maintenance is a visible label.
+The troubleshooting lesson uses Catalog__Mode to create a reversible configuration fault without changing code or republishing. First set maintenance and check that it appears in the successful product response. That gives you a known-good override to restore after the fault. Both standard and maintenance return the product list with HTTP 200. The maintenance value is a label used by the exercise.
 
 An unsupported mode such as maintenence makes /api/products return HTTP 503 and records CATALOG_MODE_INVALID at Warning level. The log omits the supplied value. The other two endpoints keep responding, helping you compare the failing feature with the running process.
 
@@ -72,6 +72,8 @@ The App Service lessons create the Azure destination and publish this project. U
 
 The releaseVersion constant in Program.cs identifies the application release. Change it for the later release and slot demonstrations. The value comes from the deployed code.
 
+Before publishing, verify that the target App Service has the .NET 11 and ASP.NET Core 11 shared runtimes. For Windows, check the installed runtimes from the Kudu console. For Linux, check the app's configured stack and the available runtimes. The App Service quickstart uses .NET 10, so verify the .NET 11 runtime in your target environment before following the course's framework-dependent deployment path.
+
 For a framework-dependent Release publish, run the following from the repository root.
 
 ```text
@@ -92,15 +94,18 @@ Additional lesson checkpoints will be added as the section is developed.
 
 ## Microsoft Learn references
 
-Read on 17 November 2026. ASP.NET Core references use the 10.0 view.
+The ASP.NET Core references below use the 11.0 view. The .NET 11 SDK and App Service runtime guidance were checked on 28 November 2026.
 
-- [Minimal API route handlers](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/route-handlers?view=aspnetcore-10.0) covers endpoint registration and handler parameter binding.
-- [Minimal API responses](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/responses?view=aspnetcore-10.0) covers JSON success and problem responses.
-- [Configuration in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0) covers IConfiguration, defaults and environment overrides.
-- [Logging in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-10.0) covers ILogger and warning messages.
+- [Minimal API route handlers](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/route-handlers?view=aspnetcore-11.0) covers endpoint registration and handler parameter binding.
+- [Minimal API responses](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/responses?view=aspnetcore-11.0) covers JSON success and problem responses.
+- [Configuration in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-11.0) covers IConfiguration, defaults and environment overrides.
+- [Logging in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-11.0) covers ILogger and warning messages.
 - [global.json](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) covers the SDK feature-band and patch policy.
-- [ASP.NET Core on App Service](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/azure-apps/?view=aspnetcore-10.0) covers the hosting context.
+- [ASP.NET Core on App Service](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/azure-apps/?view=aspnetcore-11.0) covers the hosting context.
+
+- [.NET SDK and Visual Studio versioning](https://learn.microsoft.com/en-us/dotnet/core/porting/versioning-sdk-msbuild-vs) covers the tooling baseline for `net11.0`.
+- [Configure ASP.NET Core in App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore) explains how to check available runtimes.
 
 ## Validation
 
-Verified locally on 17 November 2026 with .NET SDK 10.0.400. Release publish succeeded. HTTP checks returned the expected products, app information and health response. Environment overrides changed the store name and mode. The invalid mode returned 503 and recorded the warning. Restoring maintenance recovered the product route with 200. Azure deployment and live log streaming remain rehearsal checks.
+Verified locally on 28 November 2026 with .NET SDK 11.0.100 on Linux. Release publish succeeded and the published API passed checks for all three endpoints. The configuration override returned 200, the invalid mode returned 503 and logged CATALOG_MODE_INVALID while /health and /api/info returned 200, and restoring maintenance returned the product route to 200. The App Service runtime and deployment still need verification in the recording environment.
