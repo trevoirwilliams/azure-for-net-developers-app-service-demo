@@ -15,7 +15,7 @@ cd azure-for-net-developers-app-service-demo
 
 Use a stable .NET 11 SDK in the 11.0.1xx feature band. The supplied global.json selects 11.0.100 or a later patch in that band.
 
-In Visual Studio 2026 version 18.12 or later, open ProductCatalog.Api.csproj and run the ProductCatalog.Api profile. In VS Code or another terminal, run these commands from the repository root.
+In Visual Studio 2026 version 18.12 or later, open `ProductCatalog.slnx` and run the `ProductCatalog.Api` launch profile. In VS Code or another terminal, run these commands from the repository root.
 
 ```text
 dotnet --version
