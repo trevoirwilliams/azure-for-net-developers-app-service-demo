@@ -11,7 +11,7 @@ env:
   AZURE_WEBAPP_PACKAGE_PATH: ./published
   CONFIGURATION: Release
   DOTNET_CORE_VERSION: 11.0.x
-  WORKING_DIRECTORY: ./ProductCalatog.Api
+  WORKING_DIRECTORY: ./ProductCalatog.Api.csproj
 jobs:
   build:
     environment: product_catalog_api_Env
