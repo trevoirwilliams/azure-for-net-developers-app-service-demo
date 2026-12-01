@@ -6,7 +6,7 @@ name: Build and deploy ASP.Net Core app to Azure Web App - product-catalog-api
 on:
   push:
     branches:
-      - 'start'
+      - 'az-appsvc-pipeline'
   workflow_dispatch:
 
 jobs:
