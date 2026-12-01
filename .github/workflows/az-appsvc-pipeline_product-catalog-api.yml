@@ -6,7 +6,7 @@ name: Build and deploy ASP.Net Core app to Azure Web App - product-catalog-api
 on:
   push:
     branches:
-      - 'az-appsvc-pipeline'
+      - 'start'
   workflow_dispatch:
 
 jobs:
@@ -24,10 +24,10 @@ jobs:
           dotnet-version: '11.x'
 
       - name: Build with dotnet
-        run: dotnet build --configuration Release
+        run: dotnet build ./ProductCatalog.Api.csproj --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish ./ProductCatalog.Api.csproj --configuration Release -o ${{env.DOTNET_ROOT}}/myapp
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -51,9 +51,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_A6BB9719166A4F6D8C42F6A96D939D25 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_B11EA4D16A7349B4896F9E33160F3885 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_0FBFE8BB301046F5A308A62BCAC97506 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_59E4BEF46B5E4AAB8CBDE13E8C606F4E }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5FABAE4749CE4423B4A717643F1E8407 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_81639F6518994B058B9899E3725B4654 }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
